@@ -19,7 +19,7 @@
   --color-error: var(--error);
 
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Menlo, monospace;
   --font-serif: var(--font-instrument-serif);
   --font-display: var(--font-bricolage);
 
@@ -90,17 +90,9 @@
     transition: background-color 0.45s ease, color 0.45s ease;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    text-wrap: balance;
-  }
-
-  p {
-    text-wrap: pretty;
+  main > section + section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 780px;
   }
 
   a,
@@ -206,7 +198,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 0.6875rem;
     line-height: 1.4;
     letter-spacing: 0.16em;
@@ -278,7 +270,7 @@
   }
 
   .mono {
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-family: var(--font-mono);
   }
 
   .lead {
@@ -301,7 +293,7 @@
   }
 
   .label-text {
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 0.6875rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -330,7 +322,7 @@
     padding: 0.8rem 1.25rem;
     border: 1px solid transparent;
     border-radius: 0.3rem;
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 0.68rem;
     font-weight: 500;
     line-height: 1;
@@ -487,7 +479,7 @@
     padding: 0.4rem 0.65rem;
     border: 1px solid var(--line);
     border-radius: 0.2rem;
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 0.62rem;
     line-height: 1;
     letter-spacing: 0.07em;
@@ -531,7 +523,7 @@
   }
 
   .field label {
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 0.65rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -796,7 +788,7 @@
     border-radius: 0.2rem;
     background: color-mix(in srgb, var(--surface) 55%, transparent);
     backdrop-filter: blur(12px);
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 0.62rem;
     letter-spacing: 0.07em;
     text-transform: uppercase;
@@ -858,31 +850,15 @@
     padding-bottom: clamp(3.5rem, 7vw, 6rem);
   }
 
-  .page-transition {
-    animation: page-in 0.45s var(--ease-out-expo) both;
-  }
-
   .hero-spotlight {
     background: radial-gradient(
-      760px circle at var(--spot-x, 48%) var(--spot-y, 34%),
+      760px circle at 48% 34%,
       color-mix(in srgb, var(--accent) 9%, transparent),
       transparent 66%
     );
   }
 
-  .hero-frame {
-    transition: transform 0.4s var(--ease-out-expo);
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .reveal {
-        animation: reveal-rise linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 28%;
-      }
-    }
-
     @supports (animation-timeline: scroll(root)) {
       .header-progress {
         animation: header-progress linear both;
@@ -892,7 +868,7 @@
   }
 
   .section-index {
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 0.68rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -944,24 +920,6 @@
   }
 }
 
-@keyframes page-in {
-  from {
-    transform: translate3d(0, 6px, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes reveal-rise {
-  from {
-    transform: translate3d(0, 22px, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
 @keyframes header-progress {
   from {
     transform: scaleX(0);
@@ -986,33 +944,6 @@
 
 .search-overlay {
   animation: search-in 0.5s cubic-bezier(0.76, 0, 0.24, 1) both;
-}
-
-.menu-overlay {
-  animation: menu-in 0.55s cubic-bezier(0.76, 0, 0.24, 1) both;
-}
-
-@keyframes menu-in {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-.menu-item {
-  animation: menu-item-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: var(--menu-delay, 0s);
-}
-
-@keyframes menu-item-in {
-  from {
-    transform: translate3d(0, 20px, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
 }
 
 @keyframes search-in {
@@ -1188,7 +1119,7 @@
 }
 
 .resume-kicker {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.86cqw;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1255,7 +1186,7 @@
   margin-bottom: 1.05cqw;
   border-bottom: 1px solid rgba(23, 21, 16, 0.2);
   padding-bottom: 0.42cqw;
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.82cqw;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -1303,7 +1234,7 @@
 
 .resume-role-period {
   flex: none;
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.78cqw;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1312,7 +1243,7 @@
 
 .resume-role-meta {
   margin-top: 0.22cqw;
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.76cqw;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1386,7 +1317,7 @@
 }
 
 .resume-side-title {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.76cqw;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1481,7 +1412,7 @@
   margin-top: 1.55cqw;
   border-top: 1px solid rgba(23, 21, 16, 0.16);
   padding-top: 1.05cqw;
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.76cqw;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1503,9 +1434,7 @@
   }
 
   .site-header,
-  .site-footer,
-  .back-to-top,
-  .custom-cursor {
+  .site-footer {
     display: none !important;
   }
 

@@ -11,6 +11,7 @@ import {
 import { PageHero } from "@/components/ui/page-hero";
 import { ResumeActions } from "@/components/resume/resume-actions";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
+import { ToastViewport } from "@/components/ui/toast-viewport";
 import { ogImage } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -69,6 +70,7 @@ const languages = [
 export default function ResumePage() {
   return (
     <>
+      <ToastViewport />
       <div className="no-print">
         <PageHero
           eyebrow="Profile / Curriculum vitae"

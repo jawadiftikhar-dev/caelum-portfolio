@@ -34,6 +34,7 @@ jobs:
         run: npm run build:static
         env:
           NEXT_TELEMETRY_DISABLED: "1"
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

@@ -21,6 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/education", priority: 0.6, changeFrequency: "yearly" },
     { path: "/testimonials", priority: 0.7, changeFrequency: "monthly" },
     { path: "/resume", priority: 0.8, changeFrequency: "monthly" },
+    {
+      path: "/free-portfolio-template",
+      priority: 0.9,
+      changeFrequency: "monthly",
+    },
     { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
     { path: "/contact", priority: 0.9, changeFrequency: "yearly" },
     { path: "/faq", priority: 0.7, changeFrequency: "monthly" },

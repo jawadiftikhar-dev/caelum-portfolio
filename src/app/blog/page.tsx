@@ -5,6 +5,7 @@ import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { BlogExplorer } from "@/components/blog/blog-explorer";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
+import { ToastViewport } from "@/components/ui/toast-viewport";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { ogImage } from "@/lib/seo";
 
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <>
+      <ToastViewport />
       <PageHero
         eyebrow="Journal / Notes"
         title={

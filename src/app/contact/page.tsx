@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { ContactForm } from "@/components/forms/contact-form";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { LocalTime } from "@/components/layout/local-time";
+import { ToastViewport } from "@/components/ui/toast-viewport";
 import { ogImage } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -44,6 +45,7 @@ const nextSteps = [
 export default function ContactPage() {
   return (
     <>
+      <ToastViewport />
       <PageHero
         eyebrow="Contact / Start here"
         title={

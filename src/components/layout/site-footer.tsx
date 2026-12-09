@@ -5,7 +5,6 @@ import { siteConfig } from "@/data/site";
 import { Logo } from "@/components/brand/logo";
 import { Mark } from "@/components/brand/mark";
 import { LocalTime } from "@/components/layout/local-time";
-import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { Marquee, MarqueeItem } from "@/components/ui/marquee";
 
 const indexLinks = footerNavigation
@@ -76,6 +75,10 @@ export function SiteFooter() {
               <Link href="/resume" className="btn btn-invert">
                 Read the résumé
                 <Download className="h-3.5 w-3.5" strokeWidth={1.6} />
+              </Link>
+              <Link href="/free-portfolio-template" className="btn btn-invert">
+                Get the free template
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
               </Link>
             </div>
           </div>
@@ -153,9 +156,13 @@ export function SiteFooter() {
                 <p className="mt-3 text-[0.72rem] leading-relaxed text-white/60">
                   Notes on design, engineering and the in-between.
                 </p>
-                <div className="mt-3">
-                  <NewsletterForm inverted compact />
-                </div>
+                <a
+                  href={`mailto:${siteConfig.email}?subject=Newsletter%20subscription`}
+                  className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.58rem] uppercase tracking-[0.08em] text-lime transition-opacity hover:opacity-70"
+                >
+                  Subscribe by email
+                  <ArrowUpRight className="h-2.5 w-2.5" strokeWidth={1.7} />
+                </a>
               </div>
             </div>
           </div>

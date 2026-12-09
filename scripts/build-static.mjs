@@ -15,12 +15,18 @@ const repoSlug =
   process.env.GITHUB_REPOSITORY?.split("/").pop() ?? "caelum-portfolio";
 const owner =
   process.env.GITHUB_REPOSITORY_OWNER ?? "jawadiftikhar-dev";
+const customDomain = (process.env.CUSTOM_DOMAIN ?? "")
+  .trim()
+  .replace(/^https?:\/\//, "")
+  .replace(/\/$/, "");
 const isUserSite =
   repoSlug.toLowerCase() === `${owner.toLowerCase()}.github.io`;
 const basePath =
-  process.env.NEXT_PUBLIC_BASE_PATH ?? (isUserSite ? "" : `/${repoSlug}`);
+  process.env.NEXT_PUBLIC_BASE_PATH ??
+  (customDomain || isUserSite ? "" : `/${repoSlug}`);
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? `https://${owner}.github.io`;
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (customDomain ? `https://${customDomain}` : `https://${owner}.github.io`);
 
 const apiDir = path.join(root, "src", "app", "api");
 const apiStash = path.join(root, ".static-export-api");
@@ -118,6 +124,11 @@ function flattenRscPayloads(directory) {
 const flattened = flattenRscPayloads(path.join(root, "out"));
 if (flattened > 0) {
   console.log(`Flattened ${flattened} RSC prefetch payloads for static hosting.`);
+}
+
+if (customDomain) {
+  writeFileSync(path.join(root, "out", "CNAME"), `${customDomain}\n`);
+  console.log(`Custom domain: ${customDomain}`);
 }
 
 // GitHub Pages runs Jekyll by default, which ignores the `_next` directory.

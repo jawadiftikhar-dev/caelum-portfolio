@@ -1,14 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import { siteConfig } from "@/data/site";
 import { absoluteUrl, withBasePath } from "@/lib/utils";
-import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { CustomCursor } from "@/components/ui/custom-cursor";
-import { BackToTop } from "@/components/ui/back-to-top";
 import "./globals.css";
 
 const instrumentSerif = localFont({
@@ -26,7 +22,7 @@ const instrumentSerif = localFont({
   ],
   variable: "--font-instrument-serif",
   display: "swap",
-  preload: true,
+  preload: false,
 });
 
 const bricolage = localFont({
@@ -184,22 +180,23 @@ export default function RootLayout({
     <html
       lang="en-GB"
       suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable} ${instrumentSerif.variable} ${bricolage.variable}`}
+      className={`${GeistSans.variable} ${instrumentSerif.variable} ${bricolage.variable}`}
     >
       <body id="top">
-        <Providers>
-          <noscript>
-            <style>{`[style*="opacity"],[style*="transform"]{opacity:1!important;transform:none!important}`}</style>
-          </noscript>
-          <a href="#main" className="skip-link">
-            Skip to content
-          </a>
-          <CustomCursor />
-          <SiteHeader />
-          <main id="main">{children}</main>
-          <SiteFooter />
-          <BackToTop />
-        </Providers>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var stored=localStorage.getItem("caelum-theme");var dark=stored?stored==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(dark)document.documentElement.classList.add("dark");}catch(e){}})();`,
+          }}
+        />
+        <noscript>
+          <style>{`[style*="opacity"],[style*="transform"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

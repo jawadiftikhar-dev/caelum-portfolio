@@ -1,9 +1,11 @@
-# Caelum Portfolio
+# Caelum Portfolio — Free Next.js Portfolio Template
 
-A premium personal portfolio for a fictional independent design engineer, built with Next.js App Router, TypeScript, Tailwind CSS and selective Framer Motion interactions.
+A premium, editorial portfolio template for designers and developers, built with Next.js App Router, TypeScript, Tailwind CSS and selective Framer Motion interactions. It is free to download and adapt under the MIT licence.
 
-**Live:** [jawadiftikhar-dev.github.io/caelum-portfolio](https://jawadiftikhar-dev.github.io/caelum-portfolio/)  
-**Source:** [github.com/jawadiftikhar-dev/caelum-portfolio](https://github.com/jawadiftikhar-dev/caelum-portfolio)  
+**Live demo:** [caelum-portfolio.jawadiftikhar.com](https://caelum-portfolio.jawadiftikhar.com/) (once the custom domain is active)  
+**Current Pages URL:** [jawadiftikhar-dev.github.io/caelum-portfolio](https://jawadiftikhar-dev.github.io/caelum-portfolio/)  
+**Download:** [github.com/jawadiftikhar-dev/caelum-portfolio/archive/refs/heads/main.zip](https://github.com/jawadiftikhar-dev/caelum-portfolio/archive/refs/heads/main.zip)  
+**Repository:** [github.com/jawadiftikhar-dev/caelum-portfolio](https://github.com/jawadiftikhar-dev/caelum-portfolio)  
 **Built by:** [Jawad Iftikhar](https://www.jawadiftikhar.com)
 
 > **Important — sample content**
@@ -40,6 +42,8 @@ A cool editorial portfolio built on a porcelain, electric-cobalt and acid-lime p
 | `/education` | Degrees, certifications, speaking and learning philosophy |
 | `/testimonials` | Filterable testimonial wall |
 | `/resume` | One-page A4 résumé; screen, print and PDF share the same layout |
+| `/search` | Dedicated keyboard-first archive search; no search JS on the homepage |
+| `/free-portfolio-template` | Download page for this template with features, setup steps and structured data |
 | `/blog` | Journal index with search and category filtering |
 | `/blog/[slug]` | Six editorial articles with TOC, prose, sharing, related posts |
 | `/blog/category/[category]` | Four category archive pages |
@@ -57,7 +61,6 @@ A cool editorial portfolio built on a porcelain, electric-cobalt and acid-lime p
 - Framer Motion 15 (route-level interactive components only)
 - Lucide React
 - React Hook Form + Zod
-- next-themes
 - Custom lightweight toast system
 - `sharp` for responsive WebP photography and brand assets
 - Chrome / Edge headless printing for the one-page résumé PDF
@@ -113,6 +116,30 @@ It temporarily moves the server-only POST API routes out of `src/app/` (static e
 
 The workflow runs on every push to `main`, builds the static export, and deploys it with `actions/deploy-pages`.
 
+### Custom domain
+
+This project is prepared for `caelum-portfolio.jawadiftikhar.com`. Add these records at the DNS provider for `jawadiftikhar.com` (currently Cloudflare):
+
+| Type | Name / host | Value / target | Proxy | TTL |
+| --- | --- | --- | --- | --- |
+| `CNAME` | `caelum-portfolio` | `jawadiftikhar-dev.github.io` | **DNS only** (grey cloud) | Auto / 3600 |
+
+Do not add an `A` or `AAAA` record for this subdomain, and do not enable the Cloudflare orange-cloud proxy — GitHub Pages needs to validate the CNAME and issue its own TLS certificate.
+
+Then:
+
+1. Set the repository variable `CUSTOM_DOMAIN` to `caelum-portfolio.jawadiftikhar.com` (Settings → Secrets and variables → Actions → Variables).
+2. Re-run the `Deploy to GitHub Pages` workflow. `build:static` reads `CUSTOM_DOMAIN`, switches the base path to `/`, sets `NEXT_PUBLIC_SITE_URL` to the custom domain and writes `out/CNAME`.
+3. In Settings → Pages, set **Custom domain** to `caelum-portfolio.jawadiftikhar.com`, save, wait for the DNS check, then enable **Enforce HTTPS**.
+
+Verify the record before switching:
+
+```bash
+nslookup caelum-portfolio.jawadiftikhar.com
+```
+
+It should resolve to GitHub Pages (`jawadiftikhar-dev.github.io`). The switch is intentionally opt-in so the current `github.io/caelum-portfolio` URL keeps working until DNS is ready.
+
 ### Forms on GitHub Pages
 
 The normal `next start` build keeps the validated `/api/contact` and `/api/newsletter` route handlers. A static export has no server, so the deployed form uses a transparent fallback:
@@ -146,17 +173,17 @@ Printing from the browser (`Print this page`) uses the same CSS and produces the
 
 ## Performance notes
 
-The implementation is designed around fast first paint:
+The homepage is designed to ship HTML and CSS, not a hydrated application:
 
-- Server Components carry the page content; interactive islands are kept small.
-- The full-screen search index is downloaded only when search is opened.
-- The menu overlay is loaded only when opened.
-- The home page avoids Framer Motion; remaining motion is CSS or native `requestAnimationFrame`.
-- The hero pointer effect lives in a tiny client island while the hero content stays server-rendered.
-- Header navigation and card links disable eager prefetching of heavy routes.
+- The homepage has **no hydrated app components**. The header, menu and footer are server-rendered; the menu is a native `<details>` element with a tiny inline progressive-enhancement script.
+- Search lives on its own `/search/` page; the homepage downloads neither the search UI nor the search index.
+- The contact, newsletter and toast clients exist only on pages that use forms. The footer newsletter is a plain mailto link.
+- The previous animated cursor, scroll listeners, live clock, count-up stats and carousel state were removed. Their visual language is preserved with CSS, static content and native elements.
+- The résumé remains a true A4 print sheet with its PDF generated from the live page.
+- Long pages use `content-visibility` and `contain-intrinsic-size` so off-screen sections do not block first paint.
 - Photography is served as pre-generated responsive WebP variants; no runtime image-transform dependency.
 - Static files are fingerprinted by Next.js and safe to cache for a year on Pages.
-- CLS is 0; the latest Lighthouse runs measured LCP around 1.1–2.0s on a local production build. Lighthouse TBT varies between runs under mobile CPU throttling.
+- CLS is 0. The one-page résumé is verified at exactly 595 × 842 pt.
 
 ### Image scripts
 
@@ -219,8 +246,13 @@ NEWSLETTER_WEBHOOK_URL=
 - `NEXT_PUBLIC_SITE_URL` — public origin used for canonical URLs, sitemap, RSS, JSON-LD and Open Graph
 - `NEXT_PUBLIC_BASE_PATH` — optional sub-path such as `/caelum-portfolio`; leave empty for a root domain
 - `CONTACT_WEBHOOK_URL` / `NEWSLETTER_WEBHOOK_URL` — optional delivery endpoints for the server build
+- `CUSTOM_DOMAIN` — optional build-time value used by `build:static` and the Pages workflow; setting it switches the build to a root custom domain and writes `out/CNAME`
 
 `NEXT_PUBLIC_BASE_PATH` is applied to Next.js links automatically and to hand-authored image, manifest and PDF links through `withBasePath()` in `src/lib/utils.ts`.
+
+## Licence
+
+The source code is released under the [MIT License](LICENSE). The sample photography, fonts and third-party assets keep their own licences; see `public/images/CREDITS.md`. Replace the fictional persona and sample content before publishing.
 
 ## Accessibility and SEO
 

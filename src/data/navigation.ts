@@ -35,6 +35,7 @@ export const menuNavigation: { title: string; links: NavLink[] }[] = [
     title: "More",
     links: [
       { label: "Journal", href: "/blog", description: "Notes on design and code" },
+      { label: "Free template", href: "/free-portfolio-template", description: "Download the source, free" },
       { label: "FAQ", href: "/faq", description: "Answers to good questions" },
       { label: "Contact", href: "/contact", description: "Start a conversation" },
     ],
@@ -59,6 +60,7 @@ export const footerNavigation: { title: string; links: NavLink[] }[] = [
       { label: "Testimonials", href: "/testimonials" },
       { label: "Journal", href: "/blog" },
       { label: "Résumé", href: "/resume" },
+      { label: "Free template", href: "/free-portfolio-template" },
       { label: "FAQ", href: "/faq" },
       { label: "Contact", href: "/contact" },
     ],

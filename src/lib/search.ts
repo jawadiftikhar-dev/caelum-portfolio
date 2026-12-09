@@ -78,6 +78,15 @@ const staticPages: SearchItem[] = [
     keywords: "cv download pdf",
   },
   {
+    title: "Free portfolio template",
+    description:
+      "Download this Next.js portfolio template — free, open source and ready for GitHub Pages.",
+    category: "Page",
+    href: "/free-portfolio-template",
+    keywords:
+      "free portfolio template nextjs theme download open source github pages",
+  },
+  {
     title: "Journal",
     description: "Essays and notes on design, engineering and craft.",
     category: "Page",

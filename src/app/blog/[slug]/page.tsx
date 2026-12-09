@@ -13,6 +13,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { ShareButtons } from "@/components/blog/share-buttons";
 import { PostCard } from "@/components/cards/post-card";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
+import { ToastViewport } from "@/components/ui/toast-viewport";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 
@@ -106,6 +107,7 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
 
   return (
     <article>
+      <ToastViewport />
       <header className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-36">
         <div
           aria-hidden="true"

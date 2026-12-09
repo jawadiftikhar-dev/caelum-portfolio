@@ -1,6 +1,7 @@
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 
 const types = {
   ".avif": "image/avif",
@@ -86,8 +87,28 @@ export function startStaticServer({
       return;
     }
 
+    const extension = path.extname(file);
+    const type = types[extension] ?? "application/octet-stream";
+    const compressible =
+      /\.(?:html|css|js|json|txt|xml|svg|webmanifest)$/.test(extension) &&
+      /gzip/.test(request.headers["accept-encoding"] ?? "");
+
+    if (compressible) {
+      const body = gzipSync(readFileSync(file));
+      response.writeHead(200, {
+        "Content-Type": type,
+        "Content-Encoding": "gzip",
+        Vary: "Accept-Encoding",
+        "Cache-Control": file.includes(`${path.sep}_next${path.sep}`)
+          ? "public, max-age=31536000, immutable"
+          : "no-cache",
+      });
+      response.end(body);
+      return;
+    }
+
     response.writeHead(200, {
-      "Content-Type": types[path.extname(file)] ?? "application/octet-stream",
+      "Content-Type": type,
       "Cache-Control": file.includes(`${path.sep}_next${path.sep}`)
         ? "public, max-age=31536000, immutable"
         : "no-cache",

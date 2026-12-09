@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { Counter } from "@/components/ui/counter";
 import { Mark } from "@/components/brand/mark";
 import { LocalTime } from "@/components/layout/local-time";
-import { HeroEffects } from "@/components/home/hero-effects";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 
 type HeroProject = {
@@ -190,7 +188,8 @@ export function HomeHero({ project, stats, intro }: { project: HeroProject; stat
             {stats.map((stat) => (
               <div key={stat.label}>
                 <p className="stat-value">
-                  <Counter value={stat.value} suffix={stat.suffix} />
+                  {stat.value}
+                  {stat.suffix}
                 </p>
                 <p className="mt-2 font-mono text-[0.56rem] uppercase tracking-[0.1em] text-muted">
                   {stat.label}
@@ -209,7 +208,6 @@ export function HomeHero({ project, stats, intro }: { project: HeroProject; stat
           </div>
         </div>
       </div>
-      <HeroEffects />
     </section>
   );
 }
