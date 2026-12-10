@@ -26,15 +26,21 @@ export const metadata: Metadata = {
     "Download Caelum, a free Next.js portfolio template for designers and developers. TypeScript, Tailwind CSS, a one-page résumé, SEO, accessible components and a GitHub Pages deploy workflow.",
   keywords: [
     "free portfolio template",
+    "free portfolio website",
+    "free portfolio website template",
+    "download portfolio website",
     "Next.js portfolio template",
     "React portfolio template",
     "designer portfolio template",
     "developer portfolio template",
+    "free portfolio theme",
     "Tailwind CSS portfolio",
     "free website template",
+    "open source portfolio",
     "GitHub Pages portfolio",
   ],
   alternates: { canonical: "/free-portfolio-template" },
+  robots: { index: true, follow: true },
   openGraph: {
     title: "Free Next.js Portfolio Template — Caelum",
     description:
@@ -47,7 +53,7 @@ export const metadata: Metadata = {
 const features = [
   {
     icon: Layers,
-    title: "A complete portfolio",
+    title: "A complete portfolio website",
     body: "Home, work, six case studies, services, journal, profile, contact, legal pages and a custom 404 — 40+ static pages in total.",
   },
   {
@@ -120,6 +126,39 @@ const guarantees = [
   "Free to use and adapt under the MIT licence",
 ];
 
+const faqs = [
+  {
+    question: "Is this portfolio template really free?",
+    answer:
+      "Yes. The source code is released under the MIT licence and the full project is available on GitHub. You can download the ZIP, clone the repository and use it for your own portfolio without paying for the template.",
+  },
+  {
+    question: "Can I use it for a personal or commercial portfolio?",
+    answer:
+      "Yes. The MIT licence allows personal and commercial use, modification and redistribution of the code. Replace the fictional sample content, and check the separate licences for the sample photography and fonts before publishing.",
+  },
+  {
+    question: "What do I need to run the Next.js portfolio template?",
+    answer:
+      "You need Node.js 20 or newer and npm. Run npm install, then npm run dev to start the local site. Use npm run build for a production build, or npm run build:static for the included GitHub Pages export.",
+  },
+  {
+    question: "Can I remove the fictional name, projects and testimonials?",
+    answer:
+      "Yes. All sample content lives in the src/data folder, with page metadata in src/app. The README maps every file, including projects, services, posts, experience, testimonials, FAQs and navigation.",
+  },
+  {
+    question: "Does the template work on GitHub Pages and a custom domain?",
+    answer:
+      "Yes. The project includes a GitHub Actions Pages workflow, base-path support and a static export that removes server-only routes. The README includes the CNAME and custom-domain steps for a subdomain.",
+  },
+  {
+    question: "Can you customize this template or build a full website for me?",
+    answer:
+      "Yes. I take on custom portfolio builds, premium redesigns and full websites with CMS, forms, booking, payments, analytics and other integrations. Contact me at jawadiftikhar.com, by email at hello@jawadiftikhar.com or on WhatsApp at +92 307 6987496.",
+  },
+];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -129,15 +168,27 @@ const jsonLd = {
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Web",
       description:
-        "A free Next.js portfolio template for designers and developers, built with TypeScript, Tailwind CSS and a static GitHub Pages workflow.",
+        "A free Next.js portfolio website template for designers and developers, built with TypeScript, Tailwind CSS and a static GitHub Pages workflow.",
       url: absoluteUrl("/free-portfolio-template"),
       codeRepository: siteConfig.repository.url,
       downloadUrl: siteConfig.repository.download,
       programmingLanguage: ["TypeScript", "CSS"],
+      isAccessibleForFree: true,
+      license: "https://opensource.org/licenses/MIT",
+      screenshot: absoluteUrl("/images/og.png"),
+      featureList: [
+        "Free Next.js portfolio template",
+        "TypeScript and Tailwind CSS",
+        "One-page A4 resume and PDF",
+        "Search, filters and accessible menus",
+        "SEO metadata, sitemap, robots and RSS",
+        "GitHub Pages deployment workflow",
+      ],
       offers: {
         "@type": "Offer",
         price: "0",
         priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
       },
       author: {
         "@type": "Person",
@@ -157,6 +208,17 @@ const jsonLd = {
         url: siteConfig.url,
       },
     },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
   ],
 };
 
@@ -171,7 +233,7 @@ export default function FreePortfolioTemplatePage() {
             <br /> with a <em className="italic">point of view.</em>
           </>
         }
-        intro="Caelum is the complete portfolio you are looking at — free to download, inspect and make your own. Next.js, TypeScript, Tailwind CSS, a one-page A4 résumé, real SEO and a GitHub Pages workflow included."
+        intro="Caelum is the complete portfolio website template you are looking at — free to download, inspect and make your own. Next.js, TypeScript, Tailwind CSS, a one-page A4 résumé, real SEO and a GitHub Pages workflow included."
         breadcrumb={[{ label: "Free portfolio template" }]}
         meta={[
           { label: "Price", value: "Free, forever" },
@@ -355,6 +417,50 @@ export default function FreePortfolioTemplatePage() {
         </div>
       </section>
 
+      <section className="section-pad border-t border-line">
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <p className="eyebrow">
+              <span className="dot" />
+              Free template FAQ
+            </p>
+            <h2 className="mt-5 text-heading-sm">
+              Questions,
+              <br /> answered.
+            </h2>
+            <p className="mt-5 max-w-[27rem] text-sm leading-relaxed text-ink-soft">
+              Everything you need to know before downloading the template,
+              adapting it for your own portfolio, or hiring help to make it
+              yours.
+            </p>
+          </div>
+
+          <div className="border-y border-line lg:col-span-8">
+            {faqs.map((faq) => (
+              <details
+                key={faq.question}
+                className="group border-b border-line py-5 last:border-b-0"
+              >
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 [&::-webkit-details-marker]:hidden">
+                  <span className="font-display text-[1.15rem] leading-tight tracking-[-0.025em] text-ink">
+                    {faq.question}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="mt-1 font-mono text-lg leading-none text-accent transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-4 max-w-[42rem] text-[0.85rem] leading-relaxed text-ink-soft">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="pb-20 sm:pb-28">
         <div className="shell">
           <div className="relative overflow-hidden rounded-[0.4rem] bg-[#080b10] p-7 text-[#f2f3ed] sm:p-10 lg:p-14">
@@ -393,6 +499,43 @@ export default function FreePortfolioTemplatePage() {
                 GitHub repository
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
               </a>
+            </div>
+
+            <div className="mt-9 border-t border-white/15 pt-7">
+              <p className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-lime">
+                Need it customized?
+              </p>
+              <p className="mt-3 max-w-[38rem] text-sm leading-relaxed text-white/55">
+                Want this design made yours, a full custom website, or a premium
+                build with CMS, forms, booking, payments or other integrations?
+                Hire the developer behind the template.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[0.82rem]">
+                <a
+                  href="https://www.jawadiftikhar.com#contact"
+                  className="text-lime underline decoration-lime/30 underline-offset-4 transition-colors hover:text-white"
+                >
+                  Hire me
+                </a>
+                <a
+                  href="mailto:hello@jawadiftikhar.com"
+                  className="text-white/70 underline decoration-white/20 underline-offset-4 transition-colors hover:text-lime"
+                >
+                  hello@jawadiftikhar.com
+                </a>
+                <a
+                  href="https://wa.me/923076987496"
+                  className="text-white/70 underline decoration-white/20 underline-offset-4 transition-colors hover:text-lime"
+                >
+                  WhatsApp +92 307 6987496
+                </a>
+                <a
+                  href="https://www.jawadiftikhar.com/projects"
+                  className="text-white/70 underline decoration-white/20 underline-offset-4 transition-colors hover:text-lime"
+                >
+                  All projects
+                </a>
+              </div>
             </div>
           </div>
         </div>

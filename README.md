@@ -1,12 +1,25 @@
 # Caelum Portfolio — Free Next.js Portfolio Template
 
-A premium, editorial portfolio template for designers and developers, built with Next.js App Router, TypeScript, Tailwind CSS and selective Framer Motion interactions. It is free to download and adapt under the MIT licence.
+A premium, editorial portfolio website template for designers and developers, built with Next.js App Router, TypeScript, Tailwind CSS and selective Framer Motion interactions. It is free to download and adapt under the MIT licence — and it is the same site you are looking at, not a stripped-back demo.
+
+> **Free portfolio website template:** clone it, download the ZIP, replace the sample content and publish your own portfolio. The README, central data files and content checklist are designed to make that straightforward.
 
 **Live demo:** [caelum-portfolio.jawadiftikhar.com](https://caelum-portfolio.jawadiftikhar.com/) (once the custom domain is active)  
 **Current Pages URL:** [jawadiftikhar-dev.github.io/caelum-portfolio](https://jawadiftikhar-dev.github.io/caelum-portfolio/)  
 **Download:** [github.com/jawadiftikhar-dev/caelum-portfolio/archive/refs/heads/main.zip](https://github.com/jawadiftikhar-dev/caelum-portfolio/archive/refs/heads/main.zip)  
 **Repository:** [github.com/jawadiftikhar-dev/caelum-portfolio](https://github.com/jawadiftikhar-dev/caelum-portfolio)  
 **Built by:** [Jawad Iftikhar](https://www.jawadiftikhar.com)
+
+## Want it customized — or a full website built?
+
+The template is free. If you want it turned into **your** portfolio, or you need a fully custom website with premium design, CMS, forms, booking, payments, analytics, APIs or other integrations, you can hire the developer directly:
+
+- **Portfolio & contact:** [jawadiftikhar.com#contact](https://www.jawadiftikhar.com#contact)
+- **Email:** [hello@jawadiftikhar.com](mailto:hello@jawadiftikhar.com)
+- **WhatsApp:** [+92 307 6987496](https://wa.me/923076987496)
+- **All projects:** [jawadiftikhar.com/projects](https://www.jawadiftikhar.com/projects)
+
+Whether you want this template made yours, a new site designed from scratch, or an existing product improved end to end, start a conversation and I’ll tell you honestly whether I’m the right fit.
 
 > **Important — sample content**
 >
@@ -180,7 +193,6 @@ The homepage is designed to ship HTML and CSS, not a hydrated application:
 - The contact, newsletter and toast clients exist only on pages that use forms. The footer newsletter is a plain mailto link.
 - The previous animated cursor, scroll listeners, live clock, count-up stats and carousel state were removed. Their visual language is preserved with CSS, static content and native elements.
 - The résumé remains a true A4 print sheet with its PDF generated from the live page.
-- Long pages use `content-visibility` and `contain-intrinsic-size` so off-screen sections do not block first paint.
 - Photography is served as pre-generated responsive WebP variants; no runtime image-transform dependency.
 - Static files are fingerprinted by Next.js and safe to cache for a year on Pages.
 - CLS is 0. The one-page résumé is verified at exactly 595 × 842 pt.
@@ -254,6 +266,10 @@ NEWSLETTER_WEBHOOK_URL=
 
 The source code is released under the [MIT License](LICENSE). The sample photography, fonts and third-party assets keep their own licences; see `public/images/CREDITS.md`. Replace the fictional persona and sample content before publishing.
 
+## Need a custom build?
+
+Want this template made yours, or a full website with premium design and integrations? Visit [jawadiftikhar.com#contact](https://www.jawadiftikhar.com#contact), email [hello@jawadiftikhar.com](mailto:hello@jawadiftikhar.com), or WhatsApp [+92 307 6987496](https://wa.me/923076987496). More work at [jawadiftikhar.com/projects](https://www.jawadiftikhar.com/projects).
+
 ## Accessibility and SEO
 
 - Semantic landmarks, skip link and focus-visible styles
@@ -268,7 +284,7 @@ The source code is released under the [MIT License](LICENSE). The sample photogr
 - Generated `sitemap.xml`, `robots.txt` and RSS feed, with deployment paths included
 - Static generation for all case studies, services, posts and categories
 
-Latest local checks: **Accessibility 100, Best Practices 100, SEO 100**; LCP around 1.1–2.0s, CLS 0.
+Latest local checks: **Accessibility 100, Best Practices 100, SEO 100**; CLS 0. Run Lighthouse on the deployed URL for the current performance profile. If you customize the homepage, re-check the number of hydrated client components and image sizes first.
 
 ## Folder structure
 

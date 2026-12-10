@@ -59,6 +59,12 @@ export const metadata: Metadata = {
     "portfolio",
     "brand design",
     "design systems",
+    "free portfolio template",
+    "free portfolio website",
+    "Next.js portfolio template",
+    "developer portfolio template",
+    "designer portfolio template",
+    "portfolio website download",
   ],
   category: "design",
   alternates: {

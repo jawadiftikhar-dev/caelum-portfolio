@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     absolute: "Elias Caelum — Design Engineer & Creative Developer",
   },
   description:
-    "Independent design engineer in Lisbon crafting considered digital products, brands and interfaces. Product design, design engineering and creative development — from first sketch to production code.",
+    "Independent design engineer in Lisbon crafting considered digital products, brands and interfaces. Product design, design engineering and creative development — from first sketch to production code. This portfolio is also a free, open-source Next.js portfolio template to download and customize.",
   alternates: { canonical: "/" },
 };
 

@@ -7,9 +7,9 @@ export const siteConfig = {
   role: "Design Engineer & Creative Developer",
   title: "Elias Caelum — Design Engineer in Lisbon",
   description:
-    "Independent design engineer crafting considered digital products, brands and interfaces for ambitious teams. From first sketch to production code.",
+    "Independent design engineer crafting considered digital products, brands and interfaces for ambitious teams. This site is also a free, open-source Next.js portfolio template you can download and make your own.",
   longDescription:
-    "Elias Caelum is an independent design engineer working between product design and front-end development. He helps ambitious teams turn complex ideas into clear, characterful digital products — from first sketch to production code.",
+    "Elias Caelum is an independent design engineer working between product design and front-end development. He helps ambitious teams turn complex ideas into clear, characterful digital products — from first sketch to production code. The site is also a free, open-source Next.js portfolio template.",
   url: siteUrl,
   email: "hello@eliascaelum.com",
   location: {
