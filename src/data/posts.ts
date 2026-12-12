@@ -103,7 +103,7 @@ export const posts: Post[] = [
     readingTime: "7 min read",
     image: {
       src: "/images/journal/design-engineering.webp",
-      alt: "A close-up of colourful code on a dark screen",
+      alt: "Abstract cobalt and lime light reflecting across dark glass and brushed metal",
     },
     seoDescription:
       "What design engineering actually is, why the role is more than design plus code, and how it changes the quality of digital products. By Elias Caelum.",

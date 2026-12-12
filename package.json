@@ -12,8 +12,7 @@
     "typecheck": "tsc --noEmit",
     "assets": "node scripts/generate-assets.mjs",
     "resume": "node scripts/generate-resume.mjs",
-    "variants": "node scripts/generate-image-variants.mjs",
-    "images": "node scripts/fetch-images.mjs"
+    "variants": "node scripts/generate-image-variants.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",

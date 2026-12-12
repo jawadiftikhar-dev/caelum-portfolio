@@ -36,7 +36,7 @@ A cool editorial portfolio built on a porcelain, electric-cobalt and acid-lime p
 - **Light theme:** porcelain `#EEF0EA`, ink `#0B0F15`, cobalt `#1D3BFF`, acid lime `#D6FA4F`
 - **Dark theme:** near-black `#090C11`, warm cream, softened cobalt `#8B9CFF`, lime `#D9FA5F`
 - **Type:** Bricolage Grotesque (display), Instrument Serif (italic accents), Geist Sans (body), Geist Mono (labels)
-- **Photography:** locally hosted, responsive WebP photography from Unsplash for the sample case studies and journal
+- **Photography:** original project photography created for this portfolio, locally hosted as responsive WebP files for the case studies and journal
 - **Motion:** native CSS transitions, marquee, counters, CSS carousel transitions, plus Framer Motion for route-level filtering, lightbox, accordion and timeline interactions
 - **Signature details:** full-screen archive search, dark cobalt/lime footer, large editorial numerals, asterisk brand mark
 
@@ -200,12 +200,11 @@ The homepage is designed to ship HTML and CSS, not a hydrated application:
 ### Image scripts
 
 ```bash
-npm run images    # download the sample Unsplash photography
 npm run variants  # generate 480/800/1200/1600 WebP variants
 npm run assets    # generate OG image, favicons and brand icons
 ```
 
-`public/images/CREDITS.md` lists the photography sources.
+`ASSET-LICENSES.md` records the ownership and licences for the project photography, custom brand assets, icons and fonts.
 
 ## Editing content
 
@@ -264,7 +263,7 @@ NEWSLETTER_WEBHOOK_URL=
 
 ## Licence
 
-The source code is released under the [MIT License](LICENSE). The sample photography, fonts and third-party assets keep their own licences; see `public/images/CREDITS.md`. Replace the fictional persona and sample content before publishing.
+The source code is released under the [MIT License](LICENSE). The project photography, custom brand marks and icons are © 2026 Jawad Iftikhar; see [ASSET-LICENSES.md](ASSET-LICENSES.md). Fonts and third-party libraries keep their own licences.
 
 ## Need a custom build?
 
@@ -300,8 +299,10 @@ scripts/             photography, variants, icons/OG, static Pages build and ré
 .github/workflows/   GitHub Pages deployment
 ```
 
-## Attribution
+## Attribution and asset licences
 
-Photography is sourced from Unsplash under the Unsplash License; see `public/images/CREDITS.md`. Replace the sample photography with your own work before publishing. Bricolage Grotesque, Instrument Serif and Geist are licensed under the SIL Open Font License. All other libraries retain their respective licences.
+All photography and custom brand artwork in this project were created for this portfolio by Jawad Iftikhar and are © 2026 Jawad Iftikhar, all rights reserved. They may not be reused, resold or redistributed without written permission. See [ASSET-LICENSES.md](ASSET-LICENSES.md) for the full asset inventory.
+
+Bricolage Grotesque, Instrument Serif and Geist are licensed under the SIL Open Font License 1.1. Lucide icons are ISC licensed. All other libraries retain their respective licences.
 
 Site design and implementation by [Jawad Iftikhar](https://www.jawadiftikhar.com).

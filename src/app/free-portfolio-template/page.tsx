@@ -478,7 +478,7 @@ export default function FreePortfolioTemplatePage() {
             </h2>
             <p className="mt-5 max-w-[38rem] text-sm leading-relaxed text-white/55">
               The code is free to use and adapt under the MIT licence. The
-              fictional content, Unsplash photography and licensed fonts have
+              fictional content, project photography and licensed fonts have
               their own terms — replace the content before you publish.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
